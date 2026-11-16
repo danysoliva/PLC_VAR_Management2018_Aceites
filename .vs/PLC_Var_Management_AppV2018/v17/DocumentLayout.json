@@ -1,12 +1,87 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\plc_var_management_app\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|solutionrelative:plc_var_management_app\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\plc_var_management_app\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|solutionrelative:plc_var_management_app\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|PLC_Var_Management_AppV2018||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\plc_var_management_app\\classes\\globals.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|solutionrelative:plc_var_management_app\\classes\\globals.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{330505BF-0A98-45BB-BE67-AD5AD54A9A36}|PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj|c:\\users\\caronte\\source\\repos\\plc_service_aceites\\plc_var_management_app\\plc_var_management_app\\||{B270807C-D8C6-49EB-8EBE-8E8D566637A1}|cc4014f5-b18d-439c-9352-f99d984cca85"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Form1.cs",
+              "RelativeDocumentMoniker": "PLC_Var_Management_App\\Form1.cs",
+              "ToolTip": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Form1.cs",
+              "RelativeToolTip": "PLC_Var_Management_App\\Form1.cs",
+              "ViewState": "AgIAAHwBAAAAAAAAAAAswGgBAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T04:11:33.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Form1.cs",
+              "RelativeDocumentMoniker": "PLC_Var_Management_App\\Form1.cs",
+              "ToolTip": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Form1.cs [Dise\u00F1o]",
+              "RelativeToolTip": "PLC_Var_Management_App\\Form1.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T04:17:40.117Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PLC_Var_Management_AppV2018",
+              "DocumentMoniker": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj",
+              "RelativeDocumentMoniker": "PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj",
+              "ToolTip": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj",
+              "RelativeToolTip": "PLC_Var_Management_App\\PLC_Var_Management_AppV2018.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-16T04:17:23.711Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Globals.cs",
+              "DocumentMoniker": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Classes\\Globals.cs",
+              "RelativeDocumentMoniker": "PLC_Var_Management_App\\Classes\\Globals.cs",
+              "ToolTip": "C:\\Users\\caronte\\source\\repos\\PLC_Service_Aceites\\PLC_Var_Management_App\\PLC_Var_Management_App\\Classes\\Globals.cs",
+              "RelativeToolTip": "PLC_Var_Management_App\\Classes\\Globals.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwB4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T04:09:31.123Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
