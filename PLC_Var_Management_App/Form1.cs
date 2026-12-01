@@ -1,14 +1,15 @@
-﻿using System;
+﻿using PLC_Var_Management_App.Classes;
+using S7.Net;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Windows.Forms;
-using S7.Net;
-using PLC_Var_Management_App.Classes;
-using System.Data.SqlClient;
 
 namespace PLC_Var_Management_App
 {
@@ -63,6 +64,17 @@ namespace PLC_Var_Management_App
         static Int16 plc1200_Rack = 0;
         static Int16 plc1200_Slot = 1;
 
+
+        //PLC 319
+        Plc plc319;
+        static CpuType plc319_CPUType = CpuType.S71500;
+        //static string plc319_IPAddress = "192.168.12.2";//para publicar
+        static string plc319_IPAddress;// = "192.168.10.2";//para pruebas
+
+
+        static Int16 plc319_Rack = 0;
+        static Int16 plc319_Slot = 1;
+
         #endregion
 
         #endregion
@@ -78,6 +90,12 @@ namespace PLC_Var_Management_App
                     plc1200.Open();
                     txt_Status1200.Text = "Connection Stablished";
                     txt_Status1200.ForeColor = System.Drawing.Color.Green;
+                }
+                if (!plc319.IsConnected)
+                {
+                    plc319.Open();
+                    txt_Status319.Text = "Connection Stablished";
+                    txt_Status319.ForeColor = System.Drawing.Color.Green;
                 }
             }
             catch (Exception ex)
@@ -203,6 +221,24 @@ namespace PLC_Var_Management_App
         public Form1()
         {
             InitializeComponent();
+            string HostName = Dns.GetHostName();
+
+            if (HostName == "7L12TV3" /*Danys Oliva*/ ||
+                HostName == "D3JBB94" /*Eduardo Lopez*/||
+                HostName == "6G1SST3" /*Ruben Garcia */ ||
+                HostName == "CY7T2H4" /*PC Soporte La 50*/||
+                HostName == "EUCEDA-PC"/*Roger Euceda*/)
+            {
+                plc319_IPAddress = "192.168.10.2";
+            }
+            else
+            {
+                plc319_IPAddress = "192.168.12.2";
+            }
+            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+            txt_Address319.Text = plc319_IPAddress;
+            txt_Rack319.Text = plc319_Rack.ToString();
+            txt_Slot319.Text = plc319_Slot.ToString();
         }
 
         #endregion
@@ -217,6 +253,8 @@ namespace PLC_Var_Management_App
                 txt_rack1200.Text = plc1200_Rack.ToString();
                 txt_Slot1200.Text = plc1200_Slot.ToString();
 
+                
+
                 Check_PLC_Availability();
 
                 //txt_ServiceStatus.Caption = "Service Stopped";
@@ -229,6 +267,7 @@ namespace PLC_Var_Management_App
             {
                 //SEND E-MAIL Message on Service Failure.
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("Form1_Load()", ex.Message);
             }
         }
         private void btn_Start_Service_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -237,6 +276,12 @@ namespace PLC_Var_Management_App
             {
                 MainTimer.Enabled = true;
                 MainTimer.Start();
+
+                timerNombreBines.Enabled = true;
+                timerNombreBines.Start();
+
+                timerBasculas.Enabled = true;
+                timerBasculas.Start();
 
                 //VarReaderMonitor.Enabled = true;
                 //VarReaderMonitor.Start();
@@ -251,6 +296,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("btn_Start_Service_ItemClick()", ex.Message);
             }
 
 
@@ -299,6 +345,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("btn_Test1_ItemClick()", ex.Message);
             }
         }
         private void btn_Test2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -330,6 +377,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("GetMaterialIdBin()", ex.Message);
             }
             return idRM;
         }
@@ -352,6 +400,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("ResetRequisicion()", ex.Message);
             }
         }
 
@@ -630,6 +679,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.Message);
+                AgregarErrorGrid("MainTimer_Tick()", ex.Message);
             }
         }
 
@@ -684,9 +734,10 @@ namespace PLC_Var_Management_App
                 conn.Close();
                 r = true;
             }
-            catch (Exception ec)
+            catch (Exception ex)
             {
                 //MessageBox.Show(ec.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("GuardarTransferencia()", ex.Message);
             }
             return r;
         }
@@ -708,9 +759,10 @@ namespace PLC_Var_Management_App
                 if (total > 0)
                     r = true;
             }
-            catch (Exception ec)
+            catch (Exception ex)
             {
                 //MessageBox.Show(ec.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("ReqPendientes()", ex.Message);
             }
             return r;
         }
@@ -732,9 +784,10 @@ namespace PLC_Var_Management_App
                 if (id > 0)
                     r = id;
             }
-            catch (Exception ec)
+            catch (Exception ex)
             {
                 //MessageBox.Show(ec.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("GetSiguiente()", ex.Message);
             }
             return r;
         }
@@ -756,9 +809,10 @@ namespace PLC_Var_Management_App
                 if (id > 0)
                     r = id;
             }
-            catch (Exception ec)
+            catch (Exception ex)
             {
                 //MessageBox.Show(ec.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AgregarErrorGrid("ReqInProcess()", ex.Message);
             }
             return r;
         }
@@ -772,6 +826,7 @@ namespace PLC_Var_Management_App
             catch (Exception ex)
             {
                 //MessageBox.Show("Detalle del Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
             }
         }
 
@@ -798,9 +853,9 @@ namespace PLC_Var_Management_App
    
                 }
             }
-            catch
+            catch(Exception ex) 
             {
-                
+                AgregarErrorGrid("VarReaderMonitor_Tick", ex.Message);
             }
         }
 
@@ -826,6 +881,237 @@ namespace PLC_Var_Management_App
         private void TimeConfirmacion_Tick(object sender, EventArgs e)
         {
 
+        }
+
+        private void timerNombreBines_Tick(object sender, EventArgs e)
+        {
+            if (escribiendoBins)
+                return;
+
+            if (plc319 == null || !plc319.IsConnected)
+                return;
+
+            escribiendoBins = true;
+            System.Threading.Thread hilo = new System.Threading.Thread(EscribirBinsEnPlc);
+            hilo.IsBackground = true;
+            hilo.Start();
+        }
+
+        bool escribiendoBins = false;
+
+        void TimerBins_Tick(object sender, EventArgs e)
+        {
+            
+        }
+
+        void EscribirBinsEnPlc()
+        {
+            DataOperations dp = new DataOperations();
+            SqlConnection cn = new SqlConnection(dp.ConnectionStringAPMS);
+            SqlCommand cmd = new SqlCommand(
+                "select tab.code as bin_codes, " +
+                "case when tab.set_material_type = 'RM' then set_rm_id " +
+                "     when tab.set_material_type = 'NC' then set_nc_id " +
+                "     when tab.set_material_type = 'SFP' then set_sfp_id " +
+                "     when tab.set_material_type = 'FP' then set_fp_id else 0 end as bin_material_id, " +
+                "case when tab.set_material_type = 'RM' then (SELECT case when len(short_name)>15 then left(short_name,15) else short_name end FROM dbo.MD_Raw_Material where id = set_rm_id) " +
+                "     when tab.set_material_type = 'NC' then (SELECT case when len(nc_name)>15 then left(nc_name,15) else nc_name end FROM dbo.MD_NC_Main where id = set_nc_id) " +
+                "     when tab.set_material_type = 'SFP' then (SELECT case when len(B.mix_fullCode)>15 then left(B.mix_fullCode,15) else B.mix_fullCode end FROM dbo.OP_Production_Orders_Main_Mix B WHERE B.id = set_sfp_id) " +
+                "     when tab.set_material_type = 'FP' then (SELECT case when len(B1.long_name)>15 then left(B1.long_name,15) else B1.long_name end FROM dbo.MD_Finished_Products B1 WHERE B1.id = set_fp_id) " +
+                "     else 'N/D' end as bin_material_short_name, " +
+                "tab.db_bin_codes, tab.db_bin_short_name, tab.db_bin_material_id, tab.db_bin_material_short_name " +
+                "from (SELECT code, set_rm_id, set_fp_id, set_nc_id, set_sfp_id, set_material_type, db_bin_codes, db_bin_short_name, db_bin_material_id, db_bin_material_short_name " +
+                "FROM dbo.MD_Bins WHERE db_bin_material_short_name is not null or db_bin_short_name is not null or db_bin_codes is not null or db_bin_material_id is not null) as tab", cn);
+
+            try
+            {
+                cn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                int iCode = reader.GetOrdinal("bin_codes");
+                int iMat = reader.GetOrdinal("bin_material_id");
+                int iName = reader.GetOrdinal("bin_material_short_name");
+                int iDbCode = reader.GetOrdinal("db_bin_codes");
+                int iDbShort = reader.GetOrdinal("db_bin_short_name");
+                int iDbMat = reader.GetOrdinal("db_bin_material_id");
+                int iDbName = reader.GetOrdinal("db_bin_material_short_name");
+
+                System.Collections.Generic.List<BinPlc> filas = new System.Collections.Generic.List<BinPlc>();
+                while (reader.Read())
+                {
+                    BinPlc f = new BinPlc();
+                    f.Code = reader.IsDBNull(iCode) ? "" : reader.GetString(iCode);
+                    //f.MaterialId = reader.IsDBNull(iMat) ? 0 : reader.GetInt32(iMat);
+                    f.MaterialId = reader.IsDBNull(iMat) ? 0 : Convert.ToInt32(reader.GetValue(iMat));
+                    f.MaterialName = reader.IsDBNull(iName) ? "" : reader.GetString(iName);
+                    f.DbCode = reader.IsDBNull(iDbCode) ? "" : reader.GetString(iDbCode);
+                    f.DbShort = reader.IsDBNull(iDbShort) ? "" : reader.GetString(iDbShort);
+                    f.DbMat = reader.IsDBNull(iDbMat) ? "" : reader.GetString(iDbMat);
+                    f.DbName = reader.IsDBNull(iDbName) ? "" : reader.GetString(iDbName);
+                    filas.Add(f);
+                }
+                reader.Close();
+                cmd.Dispose();
+                cn.Close();
+                cn.Dispose();
+
+                int i;
+                for (i = 0; i < filas.Count; i++)
+                {
+                    BinPlc f = filas[i];
+                    int db;
+                    int offset;
+                    if (f.DbCode.Length > 0)
+                    {
+                        ParseDbX(f.DbCode, out db, out offset);
+                        EscribirStringS7(plc319, db, offset, 10, f.Code);
+                    }
+                    if (f.DbShort.Length > 0)
+                    {
+                        ParseDbX(f.DbShort, out db, out offset);
+                        EscribirStringS7(plc319, db, offset, 10, f.Code);
+                    }
+                    if (f.DbMat.Length > 0)
+                    {
+                        ParseDbW(f.DbMat, out db, out offset);
+                        byte[] dato = BitConverter.GetBytes((short)f.MaterialId);
+                        Array.Reverse(dato);
+                        plc319.WriteBytes(DataType.DataBlock, db, offset, dato);
+                    }
+                    if (f.DbName.Length > 0)
+                    {
+                        ParseDbX(f.DbName, out db, out offset);
+                        EscribirStringS7(plc319, db, offset, 16, f.MaterialName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //CajaDialogo.Error(ex.Message);
+                AgregarErrorGrid("Escribir Bins Name En Plc", ex.Message);
+            }
+            escribiendoBins = false;
+        }
+
+        void AgregarErrorGrid(string funcion, string error)
+        {
+            if (grd_data.InvokeRequired)
+            {
+                grd_data.Invoke(new MethodInvoker(delegate { AgregarErrorGrid(funcion, error); }));
+                return;
+            }
+            System.Data.DataTable tabla = grd_data.DataSource as System.Data.DataTable;
+            if (tabla == null)
+            {
+                tabla = new System.Data.DataTable();
+                tabla.Columns.Add("error", typeof(string));
+                tabla.Columns.Add("funcion", typeof(string));
+                tabla.Columns.Add("fecha_hora", typeof(DateTime));
+                grd_data.DataSource = tabla;
+            }
+            System.Data.DataRow row = tabla.NewRow();
+            row["error"] = error;
+            row["funcion"] = funcion;
+            row["fecha_hora"] = DateTime.Now;
+            tabla.Rows.Add(row);
+        }
+
+        class BinPlc
+        {
+            public string Code;
+            public int MaterialId;
+            public string MaterialName;
+            public string DbCode;
+            public string DbShort;
+            public string DbMat;
+            public string DbName;
+        }
+
+        static void EscribirStringS7(Plc plc, int db, int offset, int maxLen, string texto)
+        {
+            if (texto == null)
+                texto = "";
+            if (texto.Length > maxLen)
+                texto = texto.Substring(0, maxLen);
+
+            byte[] buffer = new byte[maxLen + 2];
+            buffer[0] = (byte)maxLen;
+            buffer[1] = (byte)texto.Length;
+
+            int i;
+            for (i = 0; i < texto.Length; i++)
+                buffer[i + 2] = (byte)texto[i];
+
+            plc.WriteBytes(DataType.DataBlock, db, offset, buffer);
+        }
+
+        static void ParseDbX(string direccion, out int db, out int offset)
+        {
+            string[] partes = direccion.Split('.');
+            db = int.Parse(partes[0].Substring(2));
+            string byteTxt = partes[1].Substring(3);
+            int punto = byteTxt.IndexOf('.');
+            if (punto >= 0)
+                byteTxt = byteTxt.Substring(0, punto);
+            offset = int.Parse(byteTxt);
+        }
+
+        static void ParseDbW(string direccion, out int db, out int offset)
+        {
+            string[] partes = direccion.Split('.');
+            db = int.Parse(partes[0].Substring(2));
+            offset = int.Parse(partes[1].Substring(3));
+        }
+
+
+
+
+
+        bool leyendoBascula = false;
+
+        void TimerBascula_Tick(object sender, EventArgs e)
+        {
+        }
+
+        void GetLogisticaPesoBasculaMP()
+        {
+            try
+            {
+                byte[] leido = plc319.ReadBytes(DataType.DataBlock, 794, 8, 4);
+                Array.Reverse(leido);
+                float peso = BitConverter.ToSingle(leido, 0);
+
+                DataOperations dp = new DataOperations();
+                SqlConnection cn = new SqlConnection(dp.ConnectionStringAPMS);
+                SqlCommand cmd = new SqlCommand("dbo.sp_update_peso_bascula_mp", cn);
+                cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                cmd.Parameters.Add("@peso", System.Data.SqlDbType.Decimal).Value = Convert.ToDecimal(peso);
+                cmd.Parameters["@peso"].Precision = 18;
+                cmd.Parameters["@peso"].Scale = 2;
+
+                cn.Open();
+                cmd.ExecuteNonQuery();
+                cmd.Dispose();
+                cn.Close();
+                cn.Dispose();
+            }
+            catch (Exception ex)
+            {
+                AgregarErrorGrid("GetLogisticaPesoBasculaMP", ex.Message);
+            }
+            leyendoBascula = false;
+        }
+
+        private void timerBasculas_Tick(object sender, EventArgs e)
+        {
+            if (leyendoBascula)
+                return;
+            if (plc319 == null || !plc319.IsConnected)
+                return;
+
+            leyendoBascula = true;
+            System.Threading.Thread hilo = new System.Threading.Thread(GetLogisticaPesoBasculaMP);
+            hilo.IsBackground = true;
+            hilo.Start();
         }
     }
 

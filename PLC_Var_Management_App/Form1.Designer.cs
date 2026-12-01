@@ -57,15 +57,15 @@
             this.barButtonItem3 = new DevExpress.XtraBars.BarButtonItem();
             this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
             this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
-            this.txt_Slot315 = new DevExpress.XtraEditors.LabelControl();
+            this.txt_Slot319 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
-            this.txt_Rack315 = new DevExpress.XtraEditors.LabelControl();
+            this.txt_Rack319 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
-            this.txt_Address315 = new DevExpress.XtraEditors.LabelControl();
+            this.txt_Address319 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
-            this.txt_Status315 = new DevExpress.XtraEditors.LabelControl();
+            this.txt_Status319 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
+            this.lblCPU_Slot2 = new DevExpress.XtraEditors.LabelControl();
             this.pictureEdit2 = new DevExpress.XtraEditors.PictureEdit();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.txt_Slot1200 = new DevExpress.XtraEditors.LabelControl();
@@ -81,15 +81,28 @@
             this.panelControl3 = new DevExpress.XtraEditors.PanelControl();
             this.grd_data = new DevExpress.XtraGrid.GridControl();
             this.grdv_data = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.error = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.funcion = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.fecha_hora = new DevExpress.XtraGrid.Columns.GridColumn();
             this.MainTimer = new System.Windows.Forms.Timer(this.components);
             this.AppNotify = new System.Windows.Forms.NotifyIcon(this.components);
+            this.timerNombreBines = new System.Windows.Forms.Timer(this.components);
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
+            this.timerBasculas = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
+            this.groupControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
+            this.panelControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
+            this.panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).BeginInit();
+            this.panelControl3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grd_data)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.grdv_data)).BeginInit();
             this.SuspendLayout();
@@ -220,6 +233,7 @@
             this.barButtonItem2.Caption = "Forzar Valor";
             this.barButtonItem2.Id = 14;
             this.barButtonItem2.Name = "barButtonItem2";
+            this.barButtonItem2.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.barButtonItem2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
             // 
             // standaloneBarDockControl1
@@ -229,7 +243,7 @@
             this.standaloneBarDockControl1.Location = new System.Drawing.Point(2, 2);
             this.standaloneBarDockControl1.Manager = this.barManager1;
             this.standaloneBarDockControl1.Name = "standaloneBarDockControl1";
-            this.standaloneBarDockControl1.Size = new System.Drawing.Size(514, 32);
+            this.standaloneBarDockControl1.Size = new System.Drawing.Size(523, 32);
             this.standaloneBarDockControl1.Text = "standaloneBarDockControl1";
             // 
             // barDockControlTop
@@ -238,31 +252,31 @@
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(518, 0);
+            this.barDockControlTop.Size = new System.Drawing.Size(527, 56);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 665);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 623);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(518, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(527, 42);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 56);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 665);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 567);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(518, 0);
+            this.barDockControlRight.Location = new System.Drawing.Point(527, 56);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 665);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 567);
             // 
             // Logoo
             // 
@@ -330,9 +344,9 @@
             this.groupControl1.Controls.Add(this.panelControl2);
             this.groupControl1.Controls.Add(this.panelControl1);
             this.groupControl1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.groupControl1.Location = new System.Drawing.Point(0, 0);
+            this.groupControl1.Location = new System.Drawing.Point(0, 56);
             this.groupControl1.Name = "groupControl1";
-            this.groupControl1.Size = new System.Drawing.Size(518, 234);
+            this.groupControl1.Size = new System.Drawing.Size(527, 234);
             this.groupControl1.TabIndex = 4;
             this.groupControl1.Text = "Current Devices - Information and Status";
             // 
@@ -341,111 +355,113 @@
             this.panelControl2.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.panelControl2.Appearance.Options.UseBackColor = true;
             this.panelControl2.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            this.panelControl2.Controls.Add(this.txt_Slot315);
+            this.panelControl2.Controls.Add(this.labelControl10);
+            this.panelControl2.Controls.Add(this.labelControl12);
+            this.panelControl2.Controls.Add(this.txt_Slot319);
             this.panelControl2.Controls.Add(this.labelControl7);
-            this.panelControl2.Controls.Add(this.txt_Rack315);
+            this.panelControl2.Controls.Add(this.txt_Rack319);
             this.panelControl2.Controls.Add(this.labelControl9);
-            this.panelControl2.Controls.Add(this.txt_Address315);
+            this.panelControl2.Controls.Add(this.txt_Address319);
             this.panelControl2.Controls.Add(this.labelControl11);
-            this.panelControl2.Controls.Add(this.txt_Status315);
+            this.panelControl2.Controls.Add(this.txt_Status319);
             this.panelControl2.Controls.Add(this.labelControl13);
-            this.panelControl2.Controls.Add(this.labelControl14);
+            this.panelControl2.Controls.Add(this.lblCPU_Slot2);
             this.panelControl2.Controls.Add(this.pictureEdit2);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panelControl2.Location = new System.Drawing.Point(259, 22);
+            this.panelControl2.Location = new System.Drawing.Point(259, 23);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(257, 210);
+            this.panelControl2.Size = new System.Drawing.Size(266, 209);
             this.panelControl2.TabIndex = 1;
             // 
-            // txt_Slot315
+            // txt_Slot319
             // 
-            this.txt_Slot315.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Slot315.Appearance.Options.UseFont = true;
-            this.txt_Slot315.Location = new System.Drawing.Point(74, 177);
-            this.txt_Slot315.Name = "txt_Slot315";
-            this.txt_Slot315.Size = new System.Drawing.Size(24, 18);
-            this.txt_Slot315.TabIndex = 9;
-            this.txt_Slot315.Text = "---";
+            this.txt_Slot319.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Slot319.Appearance.Options.UseFont = true;
+            this.txt_Slot319.Location = new System.Drawing.Point(61, 163);
+            this.txt_Slot319.Name = "txt_Slot319";
+            this.txt_Slot319.Size = new System.Drawing.Size(24, 18);
+            this.txt_Slot319.TabIndex = 9;
+            this.txt_Slot319.Text = "---";
             // 
             // labelControl7
             // 
             this.labelControl7.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl7.Appearance.Options.UseFont = true;
-            this.labelControl7.Location = new System.Drawing.Point(33, 177);
+            this.labelControl7.Location = new System.Drawing.Point(19, 163);
             this.labelControl7.Name = "labelControl7";
             this.labelControl7.Size = new System.Drawing.Size(40, 18);
             this.labelControl7.TabIndex = 8;
             this.labelControl7.Text = "Slot:";
             // 
-            // txt_Rack315
+            // txt_Rack319
             // 
-            this.txt_Rack315.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Rack315.Appearance.Options.UseFont = true;
-            this.txt_Rack315.Location = new System.Drawing.Point(74, 153);
-            this.txt_Rack315.Name = "txt_Rack315";
-            this.txt_Rack315.Size = new System.Drawing.Size(24, 18);
-            this.txt_Rack315.TabIndex = 7;
-            this.txt_Rack315.Text = "---";
+            this.txt_Rack319.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Rack319.Appearance.Options.UseFont = true;
+            this.txt_Rack319.Location = new System.Drawing.Point(61, 139);
+            this.txt_Rack319.Name = "txt_Rack319";
+            this.txt_Rack319.Size = new System.Drawing.Size(24, 18);
+            this.txt_Rack319.TabIndex = 7;
+            this.txt_Rack319.Text = "---";
             // 
             // labelControl9
             // 
             this.labelControl9.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl9.Appearance.Options.UseFont = true;
-            this.labelControl9.Location = new System.Drawing.Point(33, 153);
+            this.labelControl9.Location = new System.Drawing.Point(19, 139);
             this.labelControl9.Name = "labelControl9";
             this.labelControl9.Size = new System.Drawing.Size(40, 18);
             this.labelControl9.TabIndex = 6;
             this.labelControl9.Text = "Rack:";
             // 
-            // txt_Address315
+            // txt_Address319
             // 
-            this.txt_Address315.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Address315.Appearance.Options.UseFont = true;
-            this.txt_Address315.Location = new System.Drawing.Point(71, 129);
-            this.txt_Address315.Name = "txt_Address315";
-            this.txt_Address315.Size = new System.Drawing.Size(24, 18);
-            this.txt_Address315.TabIndex = 5;
-            this.txt_Address315.Text = "---";
+            this.txt_Address319.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Address319.Appearance.Options.UseFont = true;
+            this.txt_Address319.Location = new System.Drawing.Point(61, 115);
+            this.txt_Address319.Name = "txt_Address319";
+            this.txt_Address319.Size = new System.Drawing.Size(24, 18);
+            this.txt_Address319.TabIndex = 5;
+            this.txt_Address319.Text = "---";
             // 
             // labelControl11
             // 
             this.labelControl11.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl11.Appearance.Options.UseFont = true;
-            this.labelControl11.Location = new System.Drawing.Point(9, 129);
+            this.labelControl11.Location = new System.Drawing.Point(33, 115);
             this.labelControl11.Name = "labelControl11";
-            this.labelControl11.Size = new System.Drawing.Size(64, 18);
+            this.labelControl11.Size = new System.Drawing.Size(24, 18);
             this.labelControl11.TabIndex = 4;
-            this.labelControl11.Text = "Address:";
+            this.labelControl11.Text = "IP:";
             // 
-            // txt_Status315
+            // txt_Status319
             // 
-            this.txt_Status315.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Status315.Appearance.Options.UseFont = true;
-            this.txt_Status315.Location = new System.Drawing.Point(72, 105);
-            this.txt_Status315.Name = "txt_Status315";
-            this.txt_Status315.Size = new System.Drawing.Size(24, 18);
-            this.txt_Status315.TabIndex = 3;
-            this.txt_Status315.Text = "---";
+            this.txt_Status319.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Status319.Appearance.Options.UseFont = true;
+            this.txt_Status319.Location = new System.Drawing.Point(61, 91);
+            this.txt_Status319.Name = "txt_Status319";
+            this.txt_Status319.Size = new System.Drawing.Size(24, 18);
+            this.txt_Status319.TabIndex = 3;
+            this.txt_Status319.Text = "---";
             // 
             // labelControl13
             // 
             this.labelControl13.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl13.Appearance.Options.UseFont = true;
-            this.labelControl13.Location = new System.Drawing.Point(17, 105);
+            this.labelControl13.Location = new System.Drawing.Point(3, 91);
             this.labelControl13.Name = "labelControl13";
             this.labelControl13.Size = new System.Drawing.Size(56, 18);
             this.labelControl13.TabIndex = 2;
             this.labelControl13.Text = "Status:";
             // 
-            // labelControl14
+            // lblCPU_Slot2
             // 
-            this.labelControl14.Appearance.Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl14.Appearance.Options.UseFont = true;
-            this.labelControl14.Location = new System.Drawing.Point(113, 3);
-            this.labelControl14.Name = "labelControl14";
-            this.labelControl14.Size = new System.Drawing.Size(36, 19);
-            this.labelControl14.TabIndex = 1;
-            this.labelControl14.Text = "none";
+            this.lblCPU_Slot2.Appearance.Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCPU_Slot2.Appearance.Options.UseFont = true;
+            this.lblCPU_Slot2.Location = new System.Drawing.Point(113, 3);
+            this.lblCPU_Slot2.Name = "lblCPU_Slot2";
+            this.lblCPU_Slot2.Size = new System.Drawing.Size(63, 19);
+            this.lblCPU_Slot2.TabIndex = 1;
+            this.lblCPU_Slot2.Text = "PLC 319";
             // 
             // pictureEdit2
             // 
@@ -454,15 +470,12 @@
             this.pictureEdit2.Location = new System.Drawing.Point(0, 5);
             this.pictureEdit2.MenuManager = this.barManager1;
             this.pictureEdit2.Name = "pictureEdit2";
-            // 
-            // 
-            // 
             this.pictureEdit2.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.pictureEdit2.Properties.Appearance.Options.UseBackColor = true;
             this.pictureEdit2.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.pictureEdit2.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
             this.pictureEdit2.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Squeeze;
-            this.pictureEdit2.Size = new System.Drawing.Size(257, 115);
+            this.pictureEdit2.Size = new System.Drawing.Size(257, 94);
             this.pictureEdit2.TabIndex = 0;
             // 
             // panelControl1
@@ -470,6 +483,8 @@
             this.panelControl1.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.panelControl1.Appearance.Options.UseBackColor = true;
             this.panelControl1.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            this.panelControl1.Controls.Add(this.labelControl8);
+            this.panelControl1.Controls.Add(this.labelControl3);
             this.panelControl1.Controls.Add(this.txt_Slot1200);
             this.panelControl1.Controls.Add(this.labelControl6);
             this.panelControl1.Controls.Add(this.txt_rack1200);
@@ -481,16 +496,16 @@
             this.panelControl1.Controls.Add(this.labelControl1);
             this.panelControl1.Controls.Add(this.pictureEdit1);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panelControl1.Location = new System.Drawing.Point(2, 22);
+            this.panelControl1.Location = new System.Drawing.Point(2, 23);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(257, 210);
+            this.panelControl1.Size = new System.Drawing.Size(257, 209);
             this.panelControl1.TabIndex = 0;
             // 
             // txt_Slot1200
             // 
             this.txt_Slot1200.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_Slot1200.Appearance.Options.UseFont = true;
-            this.txt_Slot1200.Location = new System.Drawing.Point(74, 177);
+            this.txt_Slot1200.Location = new System.Drawing.Point(61, 163);
             this.txt_Slot1200.Name = "txt_Slot1200";
             this.txt_Slot1200.Size = new System.Drawing.Size(24, 18);
             this.txt_Slot1200.TabIndex = 9;
@@ -500,7 +515,7 @@
             // 
             this.labelControl6.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl6.Appearance.Options.UseFont = true;
-            this.labelControl6.Location = new System.Drawing.Point(33, 177);
+            this.labelControl6.Location = new System.Drawing.Point(20, 163);
             this.labelControl6.Name = "labelControl6";
             this.labelControl6.Size = new System.Drawing.Size(40, 18);
             this.labelControl6.TabIndex = 8;
@@ -510,7 +525,7 @@
             // 
             this.txt_rack1200.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_rack1200.Appearance.Options.UseFont = true;
-            this.txt_rack1200.Location = new System.Drawing.Point(74, 153);
+            this.txt_rack1200.Location = new System.Drawing.Point(61, 139);
             this.txt_rack1200.Name = "txt_rack1200";
             this.txt_rack1200.Size = new System.Drawing.Size(24, 18);
             this.txt_rack1200.TabIndex = 7;
@@ -520,7 +535,7 @@
             // 
             this.labelControl5.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl5.Appearance.Options.UseFont = true;
-            this.labelControl5.Location = new System.Drawing.Point(33, 153);
+            this.labelControl5.Location = new System.Drawing.Point(20, 139);
             this.labelControl5.Name = "labelControl5";
             this.labelControl5.Size = new System.Drawing.Size(40, 18);
             this.labelControl5.TabIndex = 6;
@@ -530,7 +545,7 @@
             // 
             this.txt_Address1200.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_Address1200.Appearance.Options.UseFont = true;
-            this.txt_Address1200.Location = new System.Drawing.Point(71, 129);
+            this.txt_Address1200.Location = new System.Drawing.Point(61, 115);
             this.txt_Address1200.Name = "txt_Address1200";
             this.txt_Address1200.Size = new System.Drawing.Size(24, 18);
             this.txt_Address1200.TabIndex = 5;
@@ -540,17 +555,17 @@
             // 
             this.labelControl4.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl4.Appearance.Options.UseFont = true;
-            this.labelControl4.Location = new System.Drawing.Point(9, 129);
+            this.labelControl4.Location = new System.Drawing.Point(36, 115);
             this.labelControl4.Name = "labelControl4";
-            this.labelControl4.Size = new System.Drawing.Size(64, 18);
+            this.labelControl4.Size = new System.Drawing.Size(24, 18);
             this.labelControl4.TabIndex = 4;
-            this.labelControl4.Text = "Address:";
+            this.labelControl4.Text = "IP:";
             // 
             // txt_Status1200
             // 
             this.txt_Status1200.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_Status1200.Appearance.Options.UseFont = true;
-            this.txt_Status1200.Location = new System.Drawing.Point(72, 105);
+            this.txt_Status1200.Location = new System.Drawing.Point(61, 91);
             this.txt_Status1200.Name = "txt_Status1200";
             this.txt_Status1200.Size = new System.Drawing.Size(24, 18);
             this.txt_Status1200.TabIndex = 3;
@@ -560,7 +575,7 @@
             // 
             this.labelControl2.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl2.Appearance.Options.UseFont = true;
-            this.labelControl2.Location = new System.Drawing.Point(17, 105);
+            this.labelControl2.Location = new System.Drawing.Point(4, 91);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(56, 18);
             this.labelControl2.TabIndex = 2;
@@ -583,15 +598,12 @@
             this.pictureEdit1.Location = new System.Drawing.Point(0, 5);
             this.pictureEdit1.MenuManager = this.barManager1;
             this.pictureEdit1.Name = "pictureEdit1";
-            // 
-            // 
-            // 
             this.pictureEdit1.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.pictureEdit1.Properties.Appearance.Options.UseBackColor = true;
             this.pictureEdit1.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.pictureEdit1.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
             this.pictureEdit1.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Squeeze;
-            this.pictureEdit1.Size = new System.Drawing.Size(257, 115);
+            this.pictureEdit1.Size = new System.Drawing.Size(257, 94);
             this.pictureEdit1.TabIndex = 0;
             // 
             // panelControl3
@@ -599,9 +611,9 @@
             this.panelControl3.Controls.Add(this.grd_data);
             this.panelControl3.Controls.Add(this.standaloneBarDockControl1);
             this.panelControl3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelControl3.Location = new System.Drawing.Point(0, 234);
+            this.panelControl3.Location = new System.Drawing.Point(0, 290);
             this.panelControl3.Name = "panelControl3";
-            this.panelControl3.Size = new System.Drawing.Size(518, 431);
+            this.panelControl3.Size = new System.Drawing.Size(527, 333);
             this.panelControl3.TabIndex = 9;
             // 
             // grd_data
@@ -611,15 +623,48 @@
             this.grd_data.MainView = this.grdv_data;
             this.grd_data.MenuManager = this.barManager1;
             this.grd_data.Name = "grd_data";
-            this.grd_data.Size = new System.Drawing.Size(514, 395);
+            this.grd_data.Size = new System.Drawing.Size(523, 297);
             this.grd_data.TabIndex = 1;
             this.grd_data.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.grdv_data});
             // 
             // grdv_data
             // 
+            this.grdv_data.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.error,
+            this.funcion,
+            this.fecha_hora});
             this.grdv_data.GridControl = this.grd_data;
             this.grdv_data.Name = "grdv_data";
+            // 
+            // error
+            // 
+            this.error.Caption = "Mensaje Error";
+            this.error.FieldName = "error";
+            this.error.Name = "error";
+            this.error.Visible = true;
+            this.error.VisibleIndex = 0;
+            this.error.Width = 247;
+            // 
+            // funcion
+            // 
+            this.funcion.Caption = "Función Lanzada";
+            this.funcion.FieldName = "funcion";
+            this.funcion.Name = "funcion";
+            this.funcion.Visible = true;
+            this.funcion.VisibleIndex = 1;
+            this.funcion.Width = 121;
+            // 
+            // fecha_hora
+            // 
+            this.fecha_hora.Caption = "Fecha & Hora";
+            this.fecha_hora.DisplayFormat.FormatString = "g";
+            this.fecha_hora.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            this.fecha_hora.FieldName = "fecha_hora";
+            this.fecha_hora.Name = "fecha_hora";
+            this.fecha_hora.Visible = true;
+            this.fecha_hora.VisibleIndex = 2;
+            this.fecha_hora.Width = 121;
             // 
             // MainTimer
             // 
@@ -636,11 +681,63 @@
             this.AppNotify.Text = "AQF PLC Service";
             this.AppNotify.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.AppNotify_MouseDoubleClick);
             // 
+            // timerNombreBines
+            // 
+            this.timerNombreBines.Enabled = true;
+            this.timerNombreBines.Interval = 30000;
+            this.timerNombreBines.Tick += new System.EventHandler(this.timerNombreBines_Tick);
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl3.Appearance.Options.UseFont = true;
+            this.labelControl3.Location = new System.Drawing.Point(20, 186);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(40, 18);
+            this.labelControl3.TabIndex = 10;
+            this.labelControl3.Text = "Main:";
+            // 
+            // labelControl8
+            // 
+            this.labelControl8.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl8.Appearance.Options.UseFont = true;
+            this.labelControl8.Location = new System.Drawing.Point(61, 186);
+            this.labelControl8.Name = "labelControl8";
+            this.labelControl8.Size = new System.Drawing.Size(152, 18);
+            this.labelControl8.TabIndex = 11;
+            this.labelControl8.Text = "Traslado de aceites";
+            // 
+            // labelControl10
+            // 
+            this.labelControl10.Appearance.Font = new System.Drawing.Font("Consolas", 8.25F, System.Drawing.FontStyle.Bold);
+            this.labelControl10.Appearance.Options.UseFont = true;
+            this.labelControl10.Location = new System.Drawing.Point(60, 190);
+            this.labelControl10.Name = "labelControl10";
+            this.labelControl10.Size = new System.Drawing.Size(204, 13);
+            this.labelControl10.TabIndex = 13;
+            this.labelControl10.Text = "Escribe nombres y códigos de bines";
+            // 
+            // labelControl12
+            // 
+            this.labelControl12.Appearance.Font = new System.Drawing.Font("Consolas", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl12.Appearance.Options.UseFont = true;
+            this.labelControl12.Location = new System.Drawing.Point(19, 186);
+            this.labelControl12.Name = "labelControl12";
+            this.labelControl12.Size = new System.Drawing.Size(40, 18);
+            this.labelControl12.TabIndex = 12;
+            this.labelControl12.Text = "Main:";
+            // 
+            // timerBasculas
+            // 
+            this.timerBasculas.Enabled = true;
+            this.timerBasculas.Interval = 3000;
+            this.timerBasculas.Tick += new System.EventHandler(this.timerBasculas_Tick);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(518, 665);
+            this.ClientSize = new System.Drawing.Size(527, 665);
             this.Controls.Add(this.panelControl3);
             this.Controls.Add(this.groupControl1);
             this.Controls.Add(this.barDockControlLeft);
@@ -648,18 +745,24 @@
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.IconOptions.Icon = ((System.Drawing.Icon)(resources.GetObject("Form1.IconOptions.Icon")));
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).EndInit();
+            this.groupControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
+            this.panelControl2.ResumeLayout(false);
+            this.panelControl2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
+            this.panelControl1.ResumeLayout(false);
+            this.panelControl1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).EndInit();
+            this.panelControl3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grd_data)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.grdv_data)).EndInit();
             this.ResumeLayout(false);
@@ -688,15 +791,15 @@
         private DevExpress.XtraEditors.PictureEdit pictureEdit1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem1;
         private DevExpress.XtraEditors.PanelControl panelControl2;
-        private DevExpress.XtraEditors.LabelControl txt_Slot315;
+        private DevExpress.XtraEditors.LabelControl txt_Slot319;
         private DevExpress.XtraEditors.LabelControl labelControl7;
-        private DevExpress.XtraEditors.LabelControl txt_Rack315;
+        private DevExpress.XtraEditors.LabelControl txt_Rack319;
         private DevExpress.XtraEditors.LabelControl labelControl9;
-        private DevExpress.XtraEditors.LabelControl txt_Address315;
+        private DevExpress.XtraEditors.LabelControl txt_Address319;
         private DevExpress.XtraEditors.LabelControl labelControl11;
-        private DevExpress.XtraEditors.LabelControl txt_Status315;
+        private DevExpress.XtraEditors.LabelControl txt_Status319;
         private DevExpress.XtraEditors.LabelControl labelControl13;
-        private DevExpress.XtraEditors.LabelControl labelControl14;
+        private DevExpress.XtraEditors.LabelControl lblCPU_Slot2;
         private DevExpress.XtraEditors.PictureEdit pictureEdit2;
         private DevExpress.XtraEditors.LabelControl txt_Slot1200;
         private DevExpress.XtraEditors.LabelControl labelControl6;
@@ -722,7 +825,15 @@
         private System.Windows.Forms.NotifyIcon AppNotify;
         private DevExpress.XtraBars.BarButtonItem barButtonItem2;
         private DevExpress.XtraBars.BarButtonItem barButtonItem3;
-
+        private System.Windows.Forms.Timer timerNombreBines;
+        private DevExpress.XtraGrid.Columns.GridColumn error;
+        private DevExpress.XtraGrid.Columns.GridColumn funcion;
+        private DevExpress.XtraGrid.Columns.GridColumn fecha_hora;
+        private DevExpress.XtraEditors.LabelControl labelControl8;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.LabelControl labelControl10;
+        private DevExpress.XtraEditors.LabelControl labelControl12;
+        private System.Windows.Forms.Timer timerBasculas;
     }
 }
 
